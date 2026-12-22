@@ -1,24 +1,164 @@
+:root {
+  --borde: #d6dae5;
+  --texto: #1f2430;
+  --texto-suave: #5c667a;
+  --gris-ambiente: #6a7385;
+
+  --thead-bg: #1f3a68;
+  --thead-texto: #fff;
+  --hora-bg: #eef1f9;
+  --pausa-bg: #f0f1f4;
+  --pie-bg: #fafbfd;
+
+  --tecnica-bg: #e4edff;
+  --tecnica-hover: #cfe0ff;
+  --transversal-bg: #e4f6ec;
+  --transversal-hover: #cbeedb;
+  --proyecto-bg: #fdefd9;
+  --proyecto-hover: #fbe0b8;
+  --libre-bg: #f2e8fb;
+  --libre-hover: #e6d3f8;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 40px;
+  background: #f7f8fb;
+  color: var(--texto);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+.tabla-contenedor {
+  max-height: 70vh;
+  overflow-x: auto;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, .07);
+  -webkit-overflow-scrolling: touch;
+}
+
 table {
   width: 100%;
+  min-width: 820px;
   border-collapse: collapse;
-  font-family: system-ui, sans-serif;
+  font-size: 0.92rem;
 }
 
 caption {
+  caption-side: top;
   text-align: left;
+  font-size: 1.3rem;
   font-weight: 600;
-  padding-bottom: 8px;
+  letter-spacing: 0.2px;
+  color: var(--texto);
+  padding: 14px 16px 12px;
 }
 
 th,
 td {
   padding: 10px 12px;
-  border-bottom: 1px solid #dde1ea;
+  border-bottom: 1px solid var(--borde);
   text-align: left;
+  vertical-align: top;
 }
 
 thead th {
-  background: #e7ecfd;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--thead-bg);
+  color: var(--thead-texto);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+
+tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--hora-bg);
+  color: var(--texto-suave);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-align: left;
+}
+
+.tecnica {
+  background: var(--tecnica-bg);
+  transition: background-color 0.15s ease;
+}
+
+.transversal {
+  background: var(--transversal-bg);
+  transition: background-color 0.15s ease;
+}
+
+.proyecto {
+  background: var(--proyecto-bg);
+  transition: background-color 0.15s ease;
+}
+
+.libre {
+  background: var(--libre-bg);
+  transition: background-color 0.15s ease;
+}
+
+.tecnica:hover {
+  background: var(--tecnica-hover);
+}
+
+.transversal:hover {
+  background: var(--transversal-hover);
+}
+
+.proyecto:hover {
+  background: var(--proyecto-hover);
+}
+
+.libre:hover {
+  background: var(--libre-hover);
+}
+
+tr.pausa th,
+tr.pausa td {
+  background: var(--pausa-bg);
+  text-align: center;
+  font-style: italic;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  vertical-align: middle;
+  padding: 6px 12px;
+}
+
+.ambiente {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.74rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--gris-ambiente);
+}
+
+tfoot td {
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  background: var(--pie-bg);
+  padding: 10px 12px;
+  border-top: 2px solid var(--borde);
 }
 
 tbody tr:nth-child(even) {
@@ -35,4 +175,28 @@ tbody tr:hover {
 
 .tabla-contenedor {
   overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 16px 10px 28px;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  th,
+  td {
+    padding: 8px 9px;
+  }
+
+  caption {
+    font-size: 1.1rem;
+    padding: 12px 10px 10px;
+  }
+
+  .tabla-contenedor {
+    max-height: 75vh;
+  }
 }
